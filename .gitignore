@@ -1,0 +1,40 @@
+# Virtual environments
+wesad_env/
+.venv/
+
+# Datasets
+data/
+*.pkl
+*.npz
+*.npy
+
+# Python and Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Model checkpoints
+*.pt
+*.pth
+*.ckpt
+
+# Sensitive and temporary files
+.env
+.env.*
+*.log
+*.tmp
+
+# Experimental outputs
+/outputs/*
+!/outputs/final_hybrid_model/
+
+/outputs/final_hybrid_model/*
+!/outputs/final_hybrid_model/methodology.txt
+!/outputs/final_hybrid_model/figures/
+!/outputs/final_hybrid_model/metrics/
+
+/outputs/final_hybrid_model/metrics/*
+!/outputs/final_hybrid_model/metrics/final_summary.csv
+!/outputs/final_hybrid_model/metrics/coverage_summary.csv
+!/outputs/final_hybrid_model/metrics/missing_count_summary.csv
+!/outputs/final_hybrid_model/metrics/paired_statistical_tests.csv

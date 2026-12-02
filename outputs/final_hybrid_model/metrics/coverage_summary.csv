@@ -1,0 +1,8 @@
+method,mean,std,min,max
+cnn_attention_md10,1.0,0.0,1.0,1.0
+cnn_md00,1.0,0.0,1.0,1.0
+cnn_md10,1.0,0.0,1.0,1.0
+resp_first_hybrid,1.0,0.0,1.0,1.0
+resp_only_reference,0.6190476190476191,0.0,0.6190476190476191,0.6190476190476191
+validation_selected,0.9968253968253968,0.00837775655415473,0.9761904761904762,1.0
+validation_selected_hybrid,1.0,0.0,1.0,1.0
