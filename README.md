@@ -1,224 +1,247 @@
-# \# WESAD Hybrid Stress Detection
 
-# 
+# 🧠 WESAD Hybrid Stress Detection
 
-# \## Research Title
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Research-blue)
+![Dataset](https://img.shields.io/badge/Dataset-WESAD-green)
+![Validation](https://img.shields.io/badge/Validation-LOSO-orange)
+![Status](https://img.shields.io/badge/Publication-In%20Preparation-yellow)
 
-# 
+## 📖 Research Title
 
-# Sensor-Availability-Aware Hybrid Deep Learning for Subject-Independent Stress Detection Under Missing Physiological Modalities
+**Sensor-Availability-Aware Hybrid Deep Learning for Subject-Independent Stress Detection Under Missing Physiological Modalities**
 
-# 
+---
 
-# \## Overview
+## 🔍 Research Overview
 
-# 
+This research investigates robust physiological stress detection when one or more wearable sensors are unavailable.
 
-# This research investigates robust physiological stress detection when one or more wearable sensors are unavailable. The proposed framework dynamically selects between respiration-only and multimodal classifiers according to sensor availability.
+The proposed framework dynamically selects between respiration-only and multimodal classifiers according to sensor availability, aiming to improve classification performance and operational reliability.
 
-# 
+## 🎯 Research Contributions
 
-# \## Research Contributions
+- Sensor-availability-aware hybrid model routing.
+- Physiological modality selection.
+- Missing-modality robustness through modality dropout.
+- Adaptive attention-based feature fusion.
+- Subject-independent evaluation using LOSO cross-validation.
+- Participant-level statistical analysis.
 
-# 
+---
 
-# \- Sensor-availability-aware hybrid model routing.
+## 📊 Dataset Description
 
-# \- Physiological modality selection.
+The experiments use the publicly available **WESAD (Wearable Stress and Affect Detection)** dataset.
 
-# \- Missing-modality robustness through modality dropout.
+| Parameter | Description |
+|:---|---:|
+| Participants | 15 |
+| Physiological modalities | 6 |
+| Total windows | 6,540 |
+| Stress windows | 1,964 |
+| Non-stress windows | 4,576 |
+| Window duration | 10 seconds |
+| Window overlap | 50% |
+| Sensor availability configurations | 42 |
+| Evaluation protocol | LOSO |
 
-# \- Adaptive attention-based feature fusion.
+### Physiological Signals
 
-# \- Subject-independent evaluation using LOSO cross-validation.
+| Signal | Description |
+|:---:|:---|
+| ECG | Electrocardiography |
+| EDA | Electrodermal activity |
+| EMG | Electromyography |
+| RESP | Respiration |
+| BVP | Blood volume pulse |
+| TEMP | Skin temperature |
 
-# \- Participant-level statistical analysis.
+🔗 **Dataset:** https://doi.org/10.24432/C57K5T
 
-# 
+> The original and processed datasets are not included in this repository.
 
-# \## Dataset
+---
 
-# 
+## ⚙️ Proposed Framework
 
-# The research uses the publicly available WESAD dataset.
+The proposed RESP-first hybrid framework selects a suitable classifier based on physiological sensor availability.
 
-# 
+```mermaid
+flowchart TD
+    A[Physiological Signals] --> B{RESP Available?}
+    B -->|Yes| C[RESP-only CNN]
+    B -->|No| D{Selected Model Supported?}
+    D -->|Yes| E[Validation-Selected Multimodal CNN]
+    D -->|No| F[CNN-MD10 Rescue Model]
+    C --> G[Stress Probability]
+    E --> G
+    F --> G
+    G --> H[Stress / Non-stress]
+```
 
-# \- Participants: 15
+The framework maintains prediction availability by switching between previously trained classifiers without requiring additional training during inference.
 
-# \- Physiological modalities: 6
+---
 
-# \- Total windows: 6,540
+## 📈 Experimental Results
 
-# \- Stress windows: 1,964
+### Classification Performance
 
-# \- Non-stress windows: 4,576
+| Model | Complete F1 | Missing F1 | Missing PR-AUC |
+|:---|---:|---:|---:|
+| Conventional CNN | 0.6138 | 0.5187 | 0.8312 |
+| CNN with Modality Dropout | 0.6353 | 0.5493 | 0.8540 |
+| Adaptive Attention CNN | 0.6337 | 0.5707 | 0.8442 |
+| **RESP-First Hybrid** | **0.7900** | **0.6972** | 0.8671 |
+| Validation-Selected Hybrid | 0.7348 | 0.6612 | **0.8845** |
 
-# \- Window duration: 10 seconds
+### Key Findings
 
-# \- Sensor availability configurations: 42
+| Performance indicator | Result |
+|:---|---:|
+| Complete-input F1-score | **0.7900** |
+| Missing-modality F1-score | **0.6972** |
+| Absolute missing F1 improvement over CNN | **17.85 percentage points** |
+| Operational coverage | **100%** |
+| Evaluated sensor configurations | **42** |
+| Holm-adjusted p-value against CNN | **0.0040** |
 
-# 
+The RESP-first hybrid maintained operational coverage across all 42 evaluated sensor configurations.
 
-# Dataset: https://doi.org/10.24432/C57K5T
+Compared with the conventional CNN, it achieved a statistically significant missing-modality F1 improvement on the panel of 41 common sensor configurations (Holm-adjusted p = 0.0040).
 
-# 
+---
 
-# The original and processed datasets are not included in this repository.
+## 🛠️ Technologies
 
-# 
+- **Programming:** Python
+- **Deep Learning:** PyTorch
+- **Machine Learning:** Scikit-learn
+- **Signal Processing:** SciPy
+- **Data Analysis:** NumPy and Pandas
+- **Visualization:** Matplotlib
+- **Research Environment:** Jupyter Notebook
+- **Version Control:** Git and GitHub
 
-# \## Proposed Framework
+---
 
-# 
+## 📂 Repository Structure
 
-# When respiration is available, the framework uses a respiration-only CNN. Otherwise, it switches to a validation-selected multimodal classifier. A rescue model is used when the selected classifier cannot operate with the available sensors.
+```text
+WESAD-Hybrid-Stress-Detection/
+│
+├── notebooks/
+│
+├── outputs/
+│   └── final_hybrid_model/
+│       ├── figures/
+│       ├── metrics/
+│       └── methodology.txt
+│
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
 
-# 
+---
 
-# \## Key Results
+## 🚀 Installation
 
-# 
+### 1. Clone the Repository
 
-# | Model | Complete F1 | Missing F1 | Missing PR-AUC |
+```bash
+git clone https://github.com/Rakat-3/WESAD-Hybrid-Stress-Detection.git
 
-# |---|---:|---:|---:|
+cd WESAD-Hybrid-Stress-Detection
+```
 
-# | Conventional CNN | 0.6138 | 0.5187 | 0.8312 |
+### 2. Create a Virtual Environment
 
-# | CNN with Modality Dropout | 0.6353 | 0.5493 | 0.8540 |
+```bash
+python -m venv wesad_env
+```
 
-# | Adaptive Attention CNN | 0.6337 | 0.5707 | 0.8442 |
+Activate the environment on Windows:
 
-# | RESP-First Hybrid | 0.7900 | 0.6972 | 0.8671 |
+```cmd
+wesad_env\Scripts\activate
+```
 
-# | Validation-Selected Hybrid | 0.7348 | 0.6612 | 0.8845 |
+### 3. Install Dependencies
 
-# 
+```bash
+pip install -r requirements.txt
+```
 
-# The RESP-first hybrid maintained operational coverage across all 42 evaluated sensor configurations.
+### 4. Launch JupyterLab
 
-# 
+```bash
+python -m jupyterlab
+```
 
-# Compared with the conventional CNN, it achieved a statistically significant missing-modality F1 improvement across the 41 common sensor configurations (Holm-adjusted p = 0.0040).
+---
 
-# 
+## 🔬 Reproducing the Experiments
 
-# \## Repository Structure
+1. Download the original WESAD dataset.
+2. Place the dataset inside `data/raw/WESAD/`.
+3. Adjust local project paths in the notebooks if necessary.
+4. Execute the notebooks sequentially from `00` to `16`.
+5. Review the generated experimental metrics and figures.
 
-# 
+All intermediate datasets and model checkpoints must be regenerated locally.
 
-# &#x20;   WESAD-Hybrid-Stress-Detection/
+---
 
-# &#x20;   ├── notebooks/
+## ⚠️ Research Limitations
 
-# &#x20;   ├── outputs/
+The experiments have the following limitations:
 
-# &#x20;   │   └── final\_hybrid\_model/
+- A single physiological dataset.
+- A limited population of 15 participants.
+- Simulated rather than physical sensor failures.
+- A single base random seed.
+- No independent external dataset validation.
 
-# &#x20;   │       ├── figures/
+Independent validation is required to establish broader generalizability and practical applicability.
 
-# &#x20;   │       ├── metrics/
+---
 
-# &#x20;   │       └── methodology.txt
+## 👨‍💻 Author
 
-# &#x20;   ├── requirements.txt
+### Rakat Murshed
 
-# &#x20;   ├── .gitignore
+Machine Learning Research Assistant  
+Max Planck Institute for Empirical Aesthetics
 
-# &#x20;   └── README.md
+**Research Interests:** Machine Learning, Deep Learning, Biomedical Signal Processing and Computer Vision.
 
-# 
+- 📧 Email: [rakatmurshed13@gmail.com](mailto:rakatmurshed13@gmail.com)
+- 🌐 Portfolio: [Personal Research Portfolio](https://rakat-3.github.io/rakat-portfolio/)
+- 💻 GitHub: [Rakat-3](https://github.com/Rakat-3)
 
-# \## Installation
+---
 
-# 
+## 📝 Publication Status
 
-# Clone the repository:
+The manuscript is currently under preparation for journal submission.
 
-# 
+Publication details and citation information will be updated following publication.
 
-# &#x20;   git clone https://github.com/Rakat-3/WESAD-Hybrid-Stress-Detection.git
+---
 
-# &#x20;   cd WESAD-Hybrid-Stress-Detection
+## 📜 License
 
-# 
+A software license has not yet been assigned to this repository.
 
-# Create and activate a Python environment on Windows:
+---
 
-# 
+<p align="center">
+  <strong>Machine Learning · Biomedical Signal Processing · Wearable Health Monitoring</strong>
+</p>
 
-# &#x20;   python -m venv wesad\_env
-
-# &#x20;   wesad\_env\\Scripts\\activate
-
-# 
-
-# Install the required dependencies:
-
-# 
-
-# &#x20;   pip install -r requirements.txt
-
-# 
-
-# Launch Jupyter:
-
-# 
-
-# &#x20;   python -m jupyterlab
-
-# 
-
-# \## Reproducing the Experiments
-
-# 
-
-# 1\. Download the original WESAD dataset.
-
-# 2\. Place the dataset inside data/raw/WESAD/.
-
-# 3\. Adjust local project paths in the notebooks if necessary.
-
-# 4\. Execute the notebooks sequentially from 00 to 16.
-
-# 5\. Review the generated experimental metrics and figures.
-
-# 
-
-# All intermediate datasets and model checkpoints must be regenerated locally.
-
-# 
-
-# \## Research Limitations
-
-# 
-
-# The experiments use a single dataset, 15 participants, simulated sensor unavailability and one base random seed. Independent external validation is required to establish broader generalizability.
-
-# 
-
-# \## Author
-
-# 
-
-# Rakat Murshed
-
-# 
-
-# \## Publication Status
-
-# 
-
-# Manuscript under preparation for journal submission.
-
-# 
-
-# \## License
-
-# 
-
-# A software license has not yet been assigned.
-
-
-
+<p align="center">
+  © 2026 Rakat Murshed
+</p>
